@@ -168,12 +168,12 @@ $('levelSelect').value=state.settings.level;$('modeSelect').value=state.settings
 $('saveSettings').onclick=()=>{
  const goal=Number($('goalInput').value);
  if(!Number.isInteger(goal)||goal<1||goal>100){$('settingsMsg').textContent='每日目标请输入 1–100 的整数。';return;}
- state.settings={level:$('levelSelect').value,mode:$('modeSelect').value,goal};
+ state.settings={level:$('levelSelect').value,mode:$('modeSelect').value,goal,uiLang:state.settings.uiLang||'zh'};
  state.daily={date:'',ids:[]};state.dailyPos=0;save();daily=buildDaily();
  $('settingsMsg').textContent=`已保存：${state.settings.level} · ${state.settings.mode==='single'?'单等级模式':'累积模式'} · 每日 ${goal} 个。今天的学习计划已重新生成。`;
  show();library($('search').value);document.querySelector('nav button[data-tab="today"]').click();
 };
-$('reset').onclick=()=>{if(confirm('确定清除本设备上的学习记录吗？自定义词库会保留。')){const customWords=state.customWords.slice();state=JSON.parse(JSON.stringify(defaultState));state.customWords=customWords;localStorage.setItem('n2study',JSON.stringify(state));words=[...builtInWords,...customWords];daily=buildDaily();show();renderStats();renderWrong();library()}};
+$('reset').onclick=()=>{if(confirm('确定清除本设备上的学习记录吗？自定义词库会保留。')){const customWords=state.customWords.slice();const uiLang=state.settings.uiLang||'zh';state=JSON.parse(JSON.stringify(defaultState));state.settings.uiLang=uiLang;state.customWords=customWords;localStorage.setItem('n2study',JSON.stringify(state));words=[...builtInWords,...customWords];daily=buildDaily();show();renderStats();renderWrong();library()}};
 // iOS/Safari speech synthesis: refresh voice list on every tap and avoid
 // calling cancel()+speak() in the same turn (Safari can silently drop later utterances).
 let jaVoices=[];
@@ -330,7 +330,7 @@ function applyUiLanguage(){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node;while(node=walker.nextNode()){
   if(!uiOriginalNodes.has(node)) uiOriginalNodes.set(node,node.nodeValue);
-  const original=uiOriginalNodes.get(node);node.nodeValue=uiTranslateText(original,lang);
+  const original=uiOriginalNodes.get(node);const translated=uiTranslateText(original,lang);if(node.nodeValue!==translated)node.nodeValue=translated;
  }
  document.querySelectorAll('[placeholder]').forEach(el=>{
   if(!el.dataset.originalPlaceholder)el.dataset.originalPlaceholder=el.placeholder;

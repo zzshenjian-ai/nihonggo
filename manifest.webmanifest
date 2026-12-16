@@ -1,6 +1,6 @@
 {
-  "name": "日语 N2 词汇训练",
-  "short_name": "日语N2词汇",
+  "name": "日语 JLPT 词汇训练",
+  "short_name": "JLPT词汇",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f5f1",

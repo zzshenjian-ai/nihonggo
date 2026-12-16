@@ -1,0 +1,16 @@
+{
+  "name": "日语 N2 词汇训练",
+  "short_name": "日语N2词汇",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f1",
+  "theme_color": "#172d2a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

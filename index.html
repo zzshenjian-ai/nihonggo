@@ -60,10 +60,65 @@ $('search').oninput=e=>library(e.target.value);
 $('levelSelect').value=state.settings.level;$('modeSelect').value=state.settings.mode;$('goalInput').value=state.settings.goal;
 $('saveSettings').onclick=()=>{let goal=Number($('goalInput').value);if(!Number.isInteger(goal)||goal<5||goal>100){$('settingsMsg').textContent='每日目标请输入 5–100 的整数。';return}state.settings={level:$('levelSelect').value,mode:$('modeSelect').value,goal};state.daily={date:'',ids:[]};state.dailyPos=0;save();daily=buildDaily();$('settingsMsg').textContent=`已保存：${state.settings.level} · ${state.settings.mode==='single'?'单等级模式':'累积模式'} · 每日 ${goal} 个。`;show();library($('search').value)};
 $('reset').onclick=()=>{if(confirm('确定清除本设备上的学习记录吗？')){state=JSON.parse(JSON.stringify(defaultState));localStorage.setItem('n2study',JSON.stringify(state));daily=buildDaily();show();renderStats();renderWrong();library()}};
-// iOS/Safari speech synthesis: prefer an installed Japanese voice and report failures.
-let jaVoices=[];function loadJapaneseVoices(){if(!('speechSynthesis'in window))return [];jaVoices=speechSynthesis.getVoices().filter(v=>/^ja(-|$)/i.test(v.lang));return jaVoices}
-if('speechSynthesis'in window){loadJapaneseVoices();speechSynthesis.onvoiceschanged=loadJapaneseVoices}
-$('speak').onclick=()=>{if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){$('settingsMsg').textContent='当前浏览器不支持系统语音朗读。';return}speechSynthesis.cancel();speechSynthesis.resume();loadJapaneseVoices();let u=new SpeechSynthesisUtterance($('kana').textContent);u.lang='ja-JP';u.rate=.85;u.pitch=1;let voice=jaVoices.find(v=>/^ja-JP$/i.test(v.lang))||jaVoices[0];if(voice)u.voice=voice;u.onstart=()=>{$('settingsMsg').textContent='正在播放日语发音。'};u.onend=()=>{$('settingsMsg').textContent='发音播放结束。'};u.onerror=e=>{$('settingsMsg').textContent='语音播放失败：'+(e.error||'设备未能启动语音')+'。请检查 iPhone 的日语语音是否已下载。'};if(!voice)$('settingsMsg').textContent='未检测到日语语音，正在尝试使用系统 ja-JP 语音；如无声音，请在 iPhone 设置中下载日语语音。';speechSynthesis.speak(u)};
+// iOS/Safari speech synthesis: refresh voice list on every tap and avoid
+// calling cancel()+speak() in the same turn (Safari can silently drop later utterances).
+let jaVoices=[];
+let activeUtterance=null;
+let speechBusy=false;
+function loadJapaneseVoices(){
+  if(!('speechSynthesis' in window)) return [];
+  jaVoices=speechSynthesis.getVoices().filter(v=>/^ja(-|$)/i.test(v.lang||''));
+  return jaVoices;
+}
+if('speechSynthesis' in window){
+  loadJapaneseVoices();
+  speechSynthesis.addEventListener?.('voiceschanged',loadJapaneseVoices);
+  speechSynthesis.onvoiceschanged=loadJapaneseVoices;
+}
+$('speak').onclick=()=>{
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
+    $('settingsMsg').textContent='当前浏览器不支持系统语音朗读，请使用 Safari 打开。';
+    return;
+  }
+  const text=$('kana').textContent.trim();
+  if(!text) return;
+  const synth=window.speechSynthesis;
+  try{
+    // Stop only a previous utterance; defer the next one slightly for iOS Safari.
+    synth.cancel();
+    synth.resume();
+    speechBusy=true;
+    $('speak').disabled=true;
+    $('settingsMsg').textContent='正在准备日语发音…';
+    window.setTimeout(()=>{
+      loadJapaneseVoices();
+      const utterance=new SpeechSynthesisUtterance(text);
+      activeUtterance=utterance;
+      utterance.lang='ja-JP';
+      utterance.rate=.86;
+      utterance.pitch=1;
+      const voice=jaVoices.find(v=>v.lang.toLowerCase()==='ja-jp')||jaVoices[0];
+      if(voice) utterance.voice=voice;
+      const finish=()=>{
+        if(activeUtterance===utterance) activeUtterance=null;
+        speechBusy=false;
+        $('speak').disabled=false;
+      };
+      utterance.onstart=()=>{$('settingsMsg').textContent='正在播放日语发音。';};
+      utterance.onend=()=>{finish();$('settingsMsg').textContent='发音播放结束。';};
+      utterance.onerror=e=>{
+        finish();
+        $('settingsMsg').textContent='语音播放失败（'+(e.error||'设备未能启动')+'）。请确认 iPhone 已安装日语语音，并在 Safari 中重新打开页面。';
+      };
+      try{synth.speak(utterance);}
+      catch(err){finish();$('settingsMsg').textContent='无法启动语音：'+err.message;}
+    },120);
+  }catch(err){
+    speechBusy=false;
+    $('speak').disabled=false;
+    $('settingsMsg').textContent='语音启动失败，请重新点按。';
+  }
+};
 library();show();renderStats();renderWrong();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>

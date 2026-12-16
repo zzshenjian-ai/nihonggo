@@ -1,5 +1,5 @@
-const CACHE='nihongo-jlpt-v6';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='nihongo-jlpt-v7';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./data/vocabulary-n5-n2.json'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);

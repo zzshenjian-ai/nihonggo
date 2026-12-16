@@ -45,8 +45,10 @@ let words = [{"id": 1, "word": "影響", "kana": "えいきょう", "meaning": "
 const builtInWords=words.slice();
 const $=id=>document.getElementById(id);
 const defaultState={index:0,reviews:{},wrong:[],started:null,mastery:{},customWords:[],settings:{level:'N2',mode:'single',goal:30},daily:{date:'',ids:[]}};
-let storedState={};try{storedState=JSON.parse(localStorage.getItem('n2study')||'{}')||{};}catch(e){storedState={};}\nlet state=Object.assign({},defaultState,storedState);
-state.settings=Object.assign({},defaultState.settings,state.settings||{});state.mastery=state.mastery||{};state.reviews=state.reviews||{};state.wrong=state.wrong||[];state.customWords=Array.isArray(state.customWords)?state.customWords:[];\nwords=[...words,...state.customWords];
+let storedState={};try{storedState=JSON.parse(localStorage.getItem('n2study')||'{}')||{};}catch(e){storedState={};}
+let state=Object.assign({},defaultState,storedState);
+state.settings=Object.assign({},defaultState.settings,state.settings||{});state.mastery=state.mastery||{};state.reviews=state.reviews||{};state.wrong=state.wrong||[];state.customWords=Array.isArray(state.customWords)?state.customWords:[];
+words=[...words,...state.customWords];
 const save=()=>{localStorage.setItem('n2study',JSON.stringify(state));renderStats()};
 const levels=['N5','N4','N3','N2','N1'];
 const mastered=id=>(state.mastery[id]||0)>=3;
@@ -64,7 +66,8 @@ function removeWrong(id){state.wrong=state.wrong.filter(x=>x!==id);save()}
 window.removeWrong=removeWrong;
 function renderWrong(){$('wrongList').innerHTML=state.wrong.length?state.wrong.map(id=>{let w=words.find(x=>x.id===id);if(!w)return '';return `<div class="listitem"><b>${w.word}</b> <span class="muted">${w.kana} · ${w.meaning}</span><button class="btn light" style="float:right;padding:6px 10px" onclick="removeWrong(${id})">移出错词</button></div>`}).join(''):'<p class="muted">目前没有错词。选择“不认识”或“模糊”的词会出现在这里。</p>'}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['today','review','library','progress'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));renderWrong();renderStats()});
-function esc(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}\nfunction library(q=''){$('wordList').innerHTML=words.filter(w=>(w.word+w.kana+w.meaning).includes(q)).map(w=>`<div class="listitem"><div class="row"><b>${esc(w.word)} <span class="muted">${esc(w.kana)}</span></b><span class="tag">${esc(w.level)}</span></div><div class="muted">${esc(w.meaning)} · ${esc(w.example||'')}</div><div class="muted">${mastered(w.id)?'已掌握':`掌握进度：${state.mastery[w.id]||0}/3`}</div>${w.custom?`<button class="btn light" style="padding:6px 10px;margin-top:6px" onclick="deleteCustomWord(${Number(w.id)})">删除自定义词</button>`:''}</div>`).join('')}
+function esc(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}
+function library(q=''){$('wordList').innerHTML=words.filter(w=>(w.word+w.kana+w.meaning).includes(q)).map(w=>`<div class="listitem"><div class="row"><b>${esc(w.word)} <span class="muted">${esc(w.kana)}</span></b><span class="tag">${esc(w.level)}</span></div><div class="muted">${esc(w.meaning)} · ${esc(w.example||'')}</div><div class="muted">${mastered(w.id)?'已掌握':`掌握进度：${state.mastery[w.id]||0}/3`}</div>${w.custom?`<button class="btn light" style="padding:6px 10px;margin-top:6px" onclick="deleteCustomWord(${Number(w.id)})">删除自定义词</button>`:''}</div>`).join('')}
 $('search').oninput=e=>library(e.target.value);
 $('addWord').onclick=()=>{
   const word=$('newWord').value.trim(),kana=$('newKana').value.trim(),meaning=$('newMeaning').value.trim();

@@ -13,7 +13,7 @@ button{font:inherit;cursor:pointer}.actions{display:flex;gap:9px;justify-content
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}.hidden{display:none!important}.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:white}.choice:active{background:#edf3ee}.tag{font-size:11px;color:#7b6740;background:#f5eddc;border-radius:8px;padding:4px 7px}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}input{padding:11px;border:1px solid var(--line);border-radius:10px;width:100%;font-size:16px}
 .grammar{margin-top:14px;padding:12px;text-align:left;background:#f4f6f2;border-radius:12px;font-size:13px;line-height:1.7}.grammar b{color:var(--green)}select{padding:11px;border:1px solid var(--line);border-radius:10px;width:100%;font-size:16px;background:white;margin:5px 0 12px}footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px max(15px,calc((100% - 650px)/2)) calc(10px + env(safe-area-inset-bottom));font-size:11px;color:var(--muted);text-align:center}
 </style></head><body>
-<header><small>JAPANESE VOCABULARY · PERSONAL STUDY</small><h1>日语 JLPT 词汇训练</h1><p>从 N4 基础出发，稳步进阶到 N2</p></header>
+<header><small>JAPANESE VOCABULARY · PERSONAL STUDY</small><h1>日语 JLPT 词汇训练</h1><p>覆盖 N5–N1，按自己的节奏稳步进阶</p></header>
 <main>
 <div class="stats"><div class="stat"><b id="learned">0</b><span>已学习词汇</span></div><div class="stat"><b id="streak">0</b><span>连续学习天数</span></div><div class="stat"><b id="goalDisplay">30</b><span>每日新词目标</span></div></div>
 <nav><button class="active" data-tab="today">今日学习</button><button data-tab="review">错词复习</button><button data-tab="library">词库</button><button data-tab="progress">学习记录</button></nav>
@@ -25,7 +25,7 @@ button{font:inherit;cursor:pointer}.actions{display:flex;gap:9px;justify-content
 <div class="actions hidden" id="rateActions"><button class="btn light" data-rate="again">不认识</button><button class="btn gold" data-rate="hard">模糊</button><button class="btn" data-rate="known">认识</button></div>
 </section>
 <section id="review" class="hidden"><h2>错词复习</h2><p class="muted">把答错或感觉模糊的词集中复习。连续多次选择“认识”后会自动标记为已掌握，并从新词计划中排除。</p><div id="wrongList"></div></section>
-<section id="library" class="hidden"><h2>JLPT 词库</h2><p class="muted">目前内置 70 个分级起步词汇（各等级数量仍不均衡）。N5、N4、N3、N2、N1 的等级选择和计划逻辑已建立；尚未收录的等级会显示词库待扩充。JLPT 不发布官方固定词汇清单，等级为学习参考。</p><input id="search" placeholder="搜索日语词 / 假名 / 中文释义"><div id="wordList"></div>
+<section id="library" class="hidden"><h2>JLPT 词库</h2><p class="muted">目前内置 70 个分级起步词汇（N5 10、N4 12、N3 25、N2 13、N1 10），并非完整词库。N5、N4、N3、N2、N1 的等级选择和计划逻辑已建立；尚未收录的等级会显示词库待扩充。JLPT 不发布官方固定词汇清单，等级为学习参考。</p><input id="search" placeholder="搜索日语词 / 假名 / 中文释义"><div id="wordList"></div>
 <div class="panel" style="margin-top:14px"><b>添加自定义词汇</b><p class="muted">自定义词汇只保存在当前设备，不会覆盖内置词库。</p>
 <input id="newWord" placeholder="日语词汇（必填）" style="margin:6px 0">
 <input id="newKana" placeholder="假名读音（必填）" style="margin:6px 0">

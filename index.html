@@ -4,28 +4,21 @@
 <style>
 :root{--bg:#f4f5f1;--ink:#1d2926;--muted:#71807a;--green:#234b40;--line:#e0e5df;--card:#fff;--gold:#d5a84b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}
-header{background:#172d2a;color:white;padding:22px 20px 18px;border-radius:0 0 22px 22px}header small{opacity:.72;letter-spacing:.08em}h1{font-size:23px;margin:8px 0 5px}header p{font-size:13px;opacity:.78;margin:0}
-main{max-width:680px;margin:auto;padding:16px 15px 100px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}.stat,.panel,.wordcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
-nav{display:flex;gap:7px;margin:17px 0;overflow:auto}nav button{border:1px solid var(--line);background:white;color:var(--muted);border-radius:22px;padding:9px 14px;white-space:nowrap}nav button.active{background:var(--green);color:white;border-color:var(--green)}
-h2{font-size:18px;margin:12px 0}.muted{color:var(--muted);font-size:13px;line-height:1.6}.progress{height:7px;background:#e8ece7;border-radius:9px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--gold);width:0}
-.wordcard{text-align:center;padding:28px 18px;margin:14px 0}.kanji{font-size:34px;font-weight:650;letter-spacing:.04em}.kana{font-size:17px;color:var(--muted);margin:7px}.meaning{font-size:19px;margin:17px 0}.example{border-top:1px solid var(--line);padding-top:15px;margin-top:16px;font-size:16px;line-height:1.7}.translation{font-size:13px;color:var(--muted)}
-button{font:inherit;cursor:pointer}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:15px}.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--green);color:white}.btn.light{background:#edf1ed;color:var(--ink)}.btn.gold{background:#f3e7c8;color:#5d481d}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.hidden{display:none!important}.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:white}.choice:active{background:#edf3ee}.tag{font-size:11px;color:#7b6740;background:#f5eddc;border-radius:8px;padding:4px 7px}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}input{padding:11px;border:1px solid var(--line);border-radius:10px;width:100%;font-size:16px}
+header{background:#172d2a;color:white;padding:14px 18px 12px;border-radius:0 0 18px 18px}header small{opacity:.72;letter-spacing:.08em}h1{font-size:20px;margin:5px 0 3px}header p{font-size:13px;opacity:.78;margin:0}
+main{max-width:680px;margin:auto;padding:10px 12px 86px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:-2px}.stat,.panel,.wordcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+nav{display:flex;gap:6px;margin:10px 0;overflow-x:auto;scrollbar-width:none}nav button{border:1px solid var(--line);background:white;color:var(--muted);border-radius:22px;padding:8px 11px;white-space:nowrap;font-size:13px;flex:0 0 auto}nav button.active{background:var(--green);color:white;border-color:var(--green)}
+h2{font-size:17px;margin:7px 0}.muted{color:var(--muted);font-size:13px;line-height:1.6}.progress{height:7px;background:#e8ece7;border-radius:9px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--gold);width:0}
+ .wordcard{text-align:center;padding:15px 13px;margin:8px 0}.kanji{font-size:34px;font-weight:650;letter-spacing:.04em}.kana{font-size:17px;color:var(--muted);margin:7px}.meaning{font-size:18px;margin:9px 0}.example{border-top:1px solid var(--line);padding-top:15px;margin-top:16px;font-size:16px;line-height:1.7}.translation{font-size:13px;color:var(--muted)}
+button{font:inherit;cursor:pointer}.actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:9px}.actions .btn{padding:10px 12px;font-size:14px}.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--green);color:white}.btn.light{background:#edf1ed;color:var(--ink)}.btn.gold{background:#f3e7c8;color:#5d481d}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.hidden{display:none!important}.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:white}.choice:active{background:#edf3ee}.tag{font-size:11px;color:#7b6740;background:#f5eddc;border-radius:8px;padding:4px 7px}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}input{padding:9px;border:1px solid var(--line);border-radius:10px;width:100%;font-size:16px}
 .grammar{margin-top:14px;padding:12px;text-align:left;background:#f4f6f2;border-radius:12px;font-size:13px;line-height:1.7}.grammar b{color:var(--green)}select{padding:11px;border:1px solid var(--line);border-radius:10px;width:100%;font-size:16px;background:white;margin:5px 0 12px}footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px max(15px,calc((100% - 650px)/2)) calc(10px + env(safe-area-inset-bottom));font-size:11px;color:var(--muted);text-align:center}
+@media(max-height:760px){header{padding:10px 16px 9px}header p{font-size:12px}main{padding-top:8px}.stat{padding:8px}.stat b{font-size:18px}nav{margin:8px 0}.wordcard{padding:12px 11px}.translation{font-size:12px}#promptHint{font-size:12px}}
 </style></head><body>
 <header><small>JAPANESE VOCABULARY · PERSONAL STUDY</small><h1>日语 JLPT 词汇训练</h1><p>覆盖 N5–N1，按自己的节奏稳步进阶</p></header>
 <main>
 <div class="stats"><div class="stat"><b id="learned">0</b><span>已学习词汇</span></div><div class="stat"><b id="streak">0</b><span>连续学习天数</span></div><div class="stat"><b id="goalDisplay">30</b><span>每日新词目标</span></div></div>
-<nav><button class="active" data-tab="today">今日学习</button><button data-tab="review">错词复习</button><button data-tab="library">词库</button><button data-tab="progress">学习记录</button></nav>
+<nav><button class="active" data-tab="today">今日学习</button><button data-tab="review">错词复习</button><button data-tab="library">词库</button><button data-tab="progress">学习记录</button><button data-tab="settings">设置</button></nav>
 <section id="today">
-<div class="panel" style="margin-bottom:14px">
-<div class="row"><b>学习设置</b><span class="tag">即时生效</span></div>
-<p class="muted">选择要学习的 JLPT 等级、学习范围和每天新词数量。修改后点击保存，今日计划会立即按新设置重新生成。</p>
-<label class="muted" for="levelSelect">目标等级</label><select id="levelSelect"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select>
-<label class="muted" for="modeSelect">学习模式</label><select id="modeSelect"><option value="single">单等级模式</option><option value="cumulative">累积模式（N5 至所选等级）</option></select>
-<label class="muted" for="goalInput">每日新词目标（1–100）</label><input id="goalInput" type="number" min="1" max="100" step="1" value="10">
-<button class="btn" style="margin-top:10px;width:100%" id="saveSettings">保存学习设置</button><p class="muted" id="settingsMsg">修改等级或目标后，已学习记录不会清空。</p>
-</div>
 <div class="row"><h2>主动回忆测试</h2><span class="tag" id="counter">今日词汇 1 / 10</span></div>
 <div class="progress"><i id="bar"></i></div>
 <div class="wordcard">
@@ -49,6 +42,15 @@ button{font:inherit;cursor:pointer}.actions{display:flex;gap:9px;justify-content
 <p id="answerFeedback" class="muted"></p>
 <button class="btn" id="nextWord" style="width:100%;margin-top:12px">下一词</button>
 </div>
+</div>
+</section>
+<section id="settings" class="hidden"><h2>学习设置</h2><div class="panel" style="margin-bottom:14px">
+<div class="row"><b>学习设置</b><span class="tag">即时生效</span></div>
+<p class="muted">选择要学习的 JLPT 等级、学习范围和每天新词数量。修改后点击保存，今日计划会立即按新设置重新生成。</p>
+<label class="muted" for="levelSelect">目标等级</label><select id="levelSelect"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select>
+<label class="muted" for="modeSelect">学习模式</label><select id="modeSelect"><option value="single">单等级模式</option><option value="cumulative">累积模式（N5 至所选等级）</option></select>
+<label class="muted" for="goalInput">每日新词目标（1–100）</label><input id="goalInput" type="number" min="1" max="100" step="1" value="10">
+<button class="btn" style="margin-top:10px;width:100%" id="saveSettings">保存学习设置</button><p class="muted" id="settingsMsg">修改等级或目标后，已学习记录不会清空。</p>
 </div>
 </section>
 <section id="review" class="hidden"><h2>错词复习</h2><p class="muted">把答错或感觉模糊的词集中复习。连续多次选择“认识”后会自动标记为已掌握，并从新词计划中排除。</p><div id="wrongList"></div></section>
@@ -141,7 +143,7 @@ $('voiceAnswer').onclick=()=>{
 function removeWrong(id){state.wrong=state.wrong.filter(x=>x!==id);save()}
 window.removeWrong=removeWrong;
 function renderWrong(){$('wrongList').innerHTML=state.wrong.length?state.wrong.map(id=>{let w=words.find(x=>x.id===id);if(!w)return '';return `<div class="listitem"><b>${w.word}</b> <span class="muted">${w.kana} · ${w.meaning}</span><button class="btn light" style="float:right;padding:6px 10px" onclick="removeWrong(${id})">移出错词</button></div>`}).join(''):'<p class="muted">目前没有错词。选择“不认识”或“模糊”的词会出现在这里。</p>'}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['today','review','library','progress'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));renderWrong();renderStats()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['today','review','library','progress','settings'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));renderWrong();renderStats()});
 function esc(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}
 function library(q=''){$('wordList').innerHTML=words.filter(w=>(w.word+w.kana+w.meaning).includes(q)).map(w=>`<div class="listitem"><div class="row"><b>${esc(w.word)} <span class="muted">${esc(w.kana)}</span></b><span class="tag">${esc(w.level)}</span></div><div class="muted">${esc(w.meaning)} · ${esc(w.example||'')}</div><div class="muted">${mastered(w.id)?'已掌握':`掌握进度：${state.mastery[w.id]||0}/3`}</div>${w.custom?`<button class="btn light" style="padding:6px 10px;margin-top:6px" onclick="deleteCustomWord(${Number(w.id)})">删除自定义词</button>`:''}</div>`).join('')}
 $('search').oninput=e=>library(e.target.value);
@@ -169,7 +171,7 @@ $('saveSettings').onclick=()=>{
  state.settings={level:$('levelSelect').value,mode:$('modeSelect').value,goal};
  state.daily={date:'',ids:[]};state.dailyPos=0;save();daily=buildDaily();
  $('settingsMsg').textContent=`已保存：${state.settings.level} · ${state.settings.mode==='single'?'单等级模式':'累积模式'} · 每日 ${goal} 个。今天的学习计划已重新生成。`;
- show();library($('search').value);
+ show();library($('search').value);document.querySelector('nav button[data-tab="today"]').click();
 };
 $('reset').onclick=()=>{if(confirm('确定清除本设备上的学习记录吗？自定义词库会保留。')){const customWords=state.customWords.slice();state=JSON.parse(JSON.stringify(defaultState));state.customWords=customWords;localStorage.setItem('n2study',JSON.stringify(state));words=[...builtInWords,...customWords];daily=buildDaily();show();renderStats();renderWrong();library()}};
 // iOS/Safari speech synthesis: refresh voice list on every tap and avoid

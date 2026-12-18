@@ -72,7 +72,7 @@ const $=id=>document.getElementById(id);
 const defaultState={index:0,reviews:{},wrong:[],started:null,mastery:{},customWords:[],studyDates:[],dailyDone:[],settings:{level:'N2',mode:'single',goal:30,vocabSource:'main'},daily:{date:'',ids:[]}};
 let storedState={};try{storedState=JSON.parse(localStorage.getItem('n2study')||'{}')||{};}catch(e){storedState={};}
 let state=Object.assign({},defaultState,storedState);
-state.settings=Object.assign({},defaultState.settings,state.settings||{});state.mastery=state.mastery||{};state.reviews=state.reviews||{};state.wrong=state.wrong||[];state.customWords=Array.isArray(state.customWords)?state.customWords:[];state.studyDates=Array.isArray(state.studyDates)?state.studyDates:[];state.dailyDone=Array.isArray(state.dailyDone)?state.dailyDone:[];state.settings.vocabSource=state.settings.vocabSource||'main';
+state.settings=Object.assign({},defaultState.settings,state.settings||{});state.mastery=state.mastery||{};state.reviews=state.reviews||{};state.wrong=state.wrong||[];state.customWords=Array.isArray(state.customWords)?state.customWords:[];state.studyDates=Array.isArray(state.studyDates)?state.studyDates:[];state.dailyDone=Array.isArray(state.dailyDone)?state.dailyDone:(Array.isArray(state.daily?.ids)?state.daily.ids.slice(0,Math.max(0,Number(state.dailyPos)||0)):[]);state.settings.vocabSource=state.settings.vocabSource||'main';
 words=[...words,...state.customWords];
 let expandedWords=[];
 const save=()=>{localStorage.setItem('n2study',JSON.stringify(state));renderStats()};

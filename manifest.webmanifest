@@ -1,10 +1,10 @@
 {
   "name": "日语 JLPT 词汇训练",
-  "short_name": "JLPT词汇",
+  "short_name": "日本語",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f5f1",
-  "theme_color": "#172d2a",
+  "background_color": "#075b3b",
+  "theme_color": "#087342",
   "icons": [
     {
       "src": "icon.svg",

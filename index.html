@@ -121,7 +121,7 @@ function recordResult(w,correct){
  save();
 }
 function revealCurrentAnswer(message){
- const w=currentWord();if(!w)return;
+ if(activeWordId===null)return;
  $('answerEntry').classList.add('hidden');$('answer').classList.remove('hidden');$('grammar').classList.remove('hidden');
  $('answerFeedback').textContent=message||'请对照答案检查自己的回忆。';
 }

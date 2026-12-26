@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#087342"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><title>日语 JLPT 词汇训练</title>
+<meta name="theme-color" content="#087342"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=13"><title>日语 JLPT 词汇训练</title>
 <style>
 :root{--bg:#f4f5f1;--ink:#1d2926;--muted:#71807a;--green:#234b40;--line:#e0e5df;--card:#fff;--gold:#d5a84b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}
@@ -125,7 +125,7 @@ function revealCurrentAnswer(message){
  $('answerEntry').classList.add('hidden');$('answer').classList.remove('hidden');$('grammar').classList.remove('hidden');
  $('answerFeedback').textContent=message||'请对照答案检查自己的回忆。';
 }
-function normalizeAnswer(v){return String(v||'').normalize('NFKC').toLowerCase().replace(/[\\s\\u3000。、，,.!?！？・「」『』（）()\\-]/g,'');}
+function normalizeAnswer(v){return String(v||'').normalize('NFKC').toLowerCase().replace(/[\s\u3000。、，,.!?！？・「」『』（）()\-]/g,'');}
 function checkCurrentAnswer(){
  const w=currentWord(),typed=$('answerInput').value.trim();if(!w)return;
  if(!typed){$('inputStatus').textContent='请先输入答案；也可以使用语音听写。';$('answerInput').focus();return;}
